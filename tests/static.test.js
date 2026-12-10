@@ -252,13 +252,21 @@ test('Papel conserva su textura local y selección al normalizar', () => {
   assert.equal(saved.settings.backgroundPattern, preset.backgroundPattern);
   assert.equal(saved.settings.accentColor, '#c46746');
 });
-test('contadores numéricos, iconos sin borde y firma al final', () => {
+test('secciones sin contadores numéricos, iconos sin borde y firma al final', () => {
   const app = read('src/app.js'), html = read('newtab.html');
-  assert.match(app, /node\('span', 'count', String\(count\)\)/);
-  assert.match(app, /accessCount\(items.length\)/);
-  assert.match(app, /accessCount\(accesses.length\)/);
+  assert.doesNotMatch(app, /accessCount\(/);
   assert.match(read('src/styles.css'), /\.category-icon \{[^}]*border:0;/);
   assert.match(html, /<footer class="signature">[\s\S]*By\.kilex[\s\S]*<\/footer>\s*<\/main>/);
+});
+test('preferencia de Workspaces ofrece pestañas de texto con subrayado y acciones por hover de sección', () => {
+  const app = read('src/app.js'), html = read('newtab.html'), model = read('src/model.js'), css = read('src/overrides.css');
+  assert.match(html, /id="workspaceTabStyle"[\s\S]*value="pills"[\s\S]*value="underline"/);
+  assert.match(app, /workspaceTabs'\)\.dataset\.style = data\.settings\.workspaceTabStyle/);
+  assert.match(app, /workspaceTabStyle: \$\('workspaceTabStyle'\)\.value/);
+  assert.match(model, /workspaceTabStyle: enumValue\(s\.workspaceTabStyle, \["pills", "underline"\]/);
+  assert.match(css, /\.category:hover > \.category-heading > \.category-actions/);
+  assert.match(css, /\.category-heading:focus-within > \.category-actions/);
+  assert.match(css, /\.workspace-tabs\[data-style="underline"\] \.workspace-tab\.active::after/);
 });
 test('el pie muestra la versión real del manifest y un Feedback accesible a issues', () => {
   const html = read('newtab.html'), app = read('src/app.js');
