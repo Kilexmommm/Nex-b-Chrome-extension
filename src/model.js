@@ -2,7 +2,7 @@ export const DEFAULT_DATA = {
     workspaces: [{ id: "general", name: "General", type: "principal" }],
     activeWorkspaceId: "general",
     categories: [{ id: "ypf", name: "General", workspaceId: "general", parentId: "", accesses: [] }],
-    settings: { themeId: "gris-nex", accentColor: "#4d8dff", backgroundColor: "#212121", backgroundImageUrl: "", backgroundPattern: "", thumbnailSize: "small", thumbnailHeight: 101, fontFamily: "system", cardStyle: "flat", cardBorder: "none", cardBorderColor: "#4a4a4a", cardSpacing: "normal", iconStyle: "minimal", titlePosition: "below", tagsPosition: "overlay", imageShade: true, thumbnailShadow: true, showWorkspaceTabs: true },
+    settings: { themeId: "gris-nex", accentColor: "#4d8dff", backgroundColor: "#212121", backgroundImageUrl: "", backgroundPattern: "", thumbnailSize: "small", thumbnailHeight: 101, fontFamily: "system", cardStyle: "flat", cardBorder: "none", cardBorderColor: "#4a4a4a", cardSpacing: "normal", iconStyle: "minimal", titlePosition: "below", tagsPosition: "overlay", imageShade: true, thumbnailShadow: true, showWorkspaceTabs: true, workspaceTabStyle: "pills" },
     autoTagRules: { "google.com": "Google", "mail.google.com": "Gmail", "drive.google.com": "Drive", "docs.google.com": "Docs", "sheets.google.com": "Sheets", "slides.google.com": "Slides", "figma.com": "Figma", "miro.com": "Miro", "notion.so": "Notion", "github.com": "GitHub", "github.io": "GitHub" }
 };
 export const THEME_PRESETS = {
@@ -252,6 +252,7 @@ export function normalizeData(stored = DEFAULT_DATA) {
             remoteImagesEnabled: s.remoteImagesEnabled === true, backgroundPattern,
             captureEnabled: typeof s.captureEnabled === 'boolean' ? s.captureEnabled : true,
             showWorkspaceTabs: typeof s.showWorkspaceTabs === 'boolean' ? s.showWorkspaceTabs : true,
+            workspaceTabStyle: enumValue(s.workspaceTabStyle, ["pills", "underline"], "Estilo de pestañas"),
             imageShade: typeof s.imageShade === 'boolean' ? s.imageShade : true,
             thumbnailShadow: typeof s.thumbnailShadow === 'boolean' ? s.thumbnailShadow : true,
             thumbnailSize, thumbnailHeight,

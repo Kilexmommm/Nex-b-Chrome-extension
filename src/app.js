@@ -109,11 +109,6 @@ function arrangeDialogFields() {
   });
 }
 arrangeDialogFields();
-function accessCount(count) {
-  const element = node('span', 'count', String(count));
-  element.setAttribute('aria-label', count + (count === 1 ? ' acceso' : ' accesos'));
-  return element;
-}
 function button(text, label, action, className = 'button secondary') {
   const element = node('button', className, text);
   element.type = 'button';
@@ -458,6 +453,7 @@ function render() {
   cardStatuses = [];
   tagCache = new Map();
   $('workspaceTabs').replaceChildren();
+  $('workspaceTabs').dataset.style = data.settings.workspaceTabStyle || 'pills';
   for (const workspace of data.workspaces) {
     const b = button(workspace.name, workspace.name, () => {
       data.activeWorkspaceId = workspace.id;
@@ -576,7 +572,7 @@ function renderTagView() {
     for (const [tag, items, local] of entries.slice(shownGroups, shownGroups + 20)) {
     const section = node('section', 'category');
     const heading = node('div', 'category-heading');
-    heading.append(node('h2', local ? 'local-files-heading' : '', local ? '⌂ Archivos locales' : '# ' + tag), accessCount(items.length));
+    heading.append(node('h2', local ? 'local-files-heading' : '', local ? '⌂ Archivos locales' : '# ' + tag));
     const cards = node('div', 'cards');
     // Large tag groups are rendered incrementally to avoid creating thousands of image nodes.
     let shown = 0;
@@ -602,7 +598,7 @@ function renderPinned() {
   if (!items.length) return;
   const section = node('section', 'category pinned-section');
   const heading = node('div', 'category-heading');
-  heading.append(node('h2', '', '★ Fijados'), accessCount(items.length));
+  heading.append(node('h2', '', '★ Fijados'));
   const cards = node('div', 'cards');
   let shown = 0;
   const more = button('Mostrar más', 'Mostrar otros 40 fijados', appendPage, 'button secondary');
@@ -661,7 +657,7 @@ function renderCategory(category, subcategory, accesses = category.accesses) {
   const collapsed = collapsedSections.has(category.id);
   const collapseToggle = button(collapsed ? 'icon:chevronRight' : 'icon:chevronDown', (collapsed ? 'Expandir' : 'Contraer') + ' sección ' + category.name, () => setSectionCollapsed(category.id, !collapsedSections.has(category.id)), 'button quiet category-icon category-collapse');
   collapseToggle.setAttribute('aria-expanded', String(!collapsed));
-  heading.append(collapseToggle, node('h2', '', category.name), accessCount(accesses.length));
+  heading.append(collapseToggle, node('h2', '', category.name));
   if (narrowMedia.matches) {
     const { toggle, menu } = sectionActionsMenu(actions, category);
     heading.append(toggle, menu);
@@ -1700,6 +1696,7 @@ onClick('openSettings', async () => {
   if (isImageRef(s.backgroundImageUrl)) $('backgroundImageUrl').value = '';
   $('captureEnabled').checked = s.captureEnabled;
   $('showWorkspaceTabs').checked = s.showWorkspaceTabs;
+  $('workspaceTabStyle').value = s.workspaceTabStyle || 'pills';
   $('imageShade').checked = s.imageShade !== false;
   $('thumbnailShadow').checked = s.thumbnailShadow !== false;
   $('settingsTagRules').value = Object.entries(data.autoTagRules).map(([domain, tag]) => domain + ' = ' + tag).join('\n');
@@ -1765,6 +1762,7 @@ onSubmit('settingsForm', async () => {
     titlePosition: $('titlePosition').value, tagsPosition: $('tagsPosition').value,
     captureEnabled: $('captureEnabled').checked,
     showWorkspaceTabs: $('showWorkspaceTabs').checked,
+    workspaceTabStyle: $('workspaceTabStyle').value,
     imageShade: $('imageShade').checked,
     thumbnailShadow: $('thumbnailShadow').checked
   };

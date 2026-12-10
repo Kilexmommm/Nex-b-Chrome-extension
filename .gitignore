@@ -6,6 +6,7 @@ node_modules/
 *.zip
 .keep
 coverage/
+landing/web/*.mp4
 
 # Paquetes locales y carpetas de entrega; no forman parte del código fuente.
 *.bundle
