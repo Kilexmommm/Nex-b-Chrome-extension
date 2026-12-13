@@ -4,6 +4,8 @@
 - `img/`: capturas y `icon-128.png` (copia del icono de la extensión).
 - `VIDEO-GUION.md`: guion de 30-45 s.
 
+Los tours `web/nexb-tour-en.mp4` y `web/nexb-tour-es.mp4` se sirven desde el hosting de la landing (o desde GitHub Releases); no se incluyen en Git por su tamaño.
+
 ## Qué es real
 - Las capturas `01`-`07` son capturas reales de la extensión 2.2.1 cargada desde esta carpeta en Chromium (Chrome for Testing) con un perfil temporal, vía Playwright. Los datos son de un Workspace de demostración (Lanzamiento, Estudio, Personal) sin datos personales.
 - Los textos de funciones salen de README.md, manifest.json y docs/NOVEDADES-*.md. No hay cifras inventadas.
